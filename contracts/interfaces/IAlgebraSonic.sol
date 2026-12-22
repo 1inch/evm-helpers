@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity 0.8.23 || 0.9.0;
+pragma solidity 0.8.23;
 
 interface IAlgebraSonic {
     function globalState() external view returns (uint160 price, int24 tick); // returns reduced because forks use different types of returned values that we do not use
