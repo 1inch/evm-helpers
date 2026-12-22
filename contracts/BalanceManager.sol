@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-pragma solidity 0.8.23;
+pragma solidity 0.8.23 || 0.9.0;
 
 import { IERC1271 } from "@openzeppelin/contracts/interfaces/IERC1271.sol";
 import { IERC20 } from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
@@ -22,7 +22,12 @@ abstract contract BalanceManager is IERC1271, IBalanceManager {
         _WETH = weth;
     }
 
-    modifier onlyOwner() virtual;
+    modifier onlyOwner() {
+        _checkOwner();
+        _;
+    }
+
+    function _checkOwner() internal view virtual;
 
     receive() external payable {} // solhint-disable-line no-empty-blocks;
 
