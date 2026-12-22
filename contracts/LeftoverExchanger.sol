@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-pragma solidity 0.8.23;
+pragma solidity 0.8.23 || 0.9.0;
 
 import { IWETH } from "@1inch/solidity-utils/contracts/interfaces/IWETH.sol";
 import { ECDSA } from "@1inch/solidity-utils/contracts/libraries/ECDSA.sol";
@@ -26,9 +26,8 @@ contract LeftoverExchanger is BalanceManager {
         _OWNER = owner;
     }
 
-    modifier onlyOwner() override {
-        if(msg.sender != _OWNER) revert OnlyOwner();
-        _;
+    function _checkOwner() internal view override {
+        if (msg.sender != _OWNER) revert OnlyOwner();
     }
 
     // TODO: deprecated

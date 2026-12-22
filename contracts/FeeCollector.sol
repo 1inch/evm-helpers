@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-pragma solidity 0.8.23;
+pragma solidity 0.8.23 || 0.9.0;
 
 import { IWETH } from "@1inch/solidity-utils/contracts/interfaces/IWETH.sol";
 import { ECDSA } from "@1inch/solidity-utils/contracts/libraries/ECDSA.sol";
@@ -24,9 +24,8 @@ contract FeeCollector is BalanceManager {
         _LIMIT_ORDER_PROTOCOL = lop;
     }
 
-    modifier onlyOwner() override {
+    function _checkOwner() internal view override {
         if (msg.sender != operator) revert OnlyOwner();
-        _;
     }
 
     function setOperator(address newOperator) external {
